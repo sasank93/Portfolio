@@ -4,324 +4,283 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Navuluri Sasank Reddy — Flutter Developer</title>
+<meta name="description" content="Navuluri Sasank Reddy, Flutter developer and B.Tech AI & ML student at RK University.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg: #eef1f5;
-    --panel: #ffffff;
-    --ink: #16213a;
-    --muted: #5b6478;
-    --flutter-blue: #0175C2;
-    --flutter-deep: #02569B;
-    --tok-keyword: #9c27b0;
-    --tok-string: #2e7d32;
-    --tok-type: #e2691a;
-    --line: rgba(22,33,58,0.12);
-    --radius: 14px;
+    --bg: #0d1424;
+    --bg-2: #14203a;
+    --card: rgba(255,255,255,0.05);
+    --line: rgba(255,255,255,0.12);
+    --text: #f5f1ea;
+    --muted: #b8c0d2;
+    --accent: #e8a46b;
+    --accent-2: #6fb8ff;
+    --radius: 16px;
   }
   *{ box-sizing:border-box; }
   html{ scroll-behavior:smooth; }
   body{
     margin:0;
     background: var(--bg);
-    color: var(--ink);
-    font-family:'Inter',sans-serif;
-    -webkit-font-smoothing: antialiased;
+    color: var(--text);
+    font-family:'Inter', system-ui, sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
   }
-  ::selection{ background: var(--flutter-blue); color:#fff; }
-  .mono{ font-family:'JetBrains Mono', monospace; }
-  .disp{ font-family:'Space Grotesk', sans-serif; }
+  ::selection{ background: var(--accent); color:#0d1424; }
+  a{ color: inherit; }
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--accent-2); outline-offset:3px; }
 
-  /* editor tab bar */
-  .tabbar{
-    position: sticky; top:0; z-index:50;
-    display:flex; align-items:stretch;
-    background: var(--panel);
-    border-bottom: 1px solid var(--line);
-    overflow-x:auto;
+  /* NAV PILL */
+  .nav{
+    position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
+    z-index: 50;
+    display:flex; gap: 4px;
+    background: rgba(13,20,36,0.7);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    max-width: calc(100vw - 24px);
+    overflow-x: auto;
   }
-  .tabbar button{
-    font-family:'JetBrains Mono', monospace;
-    font-size: 12.5px;
-    background:none; border:none; cursor:pointer;
-    color: var(--muted);
-    padding: 14px 18px;
-    border-right: 1px solid var(--line);
-    border-bottom: 2px solid transparent;
-    white-space:nowrap;
-    transition: color .2s ease, border-color .2s ease, background .2s ease;
+  .nav a{
+    font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+    text-decoration:none; color: var(--muted);
+    padding: 8px 14px; border-radius: 999px; white-space: nowrap;
+    transition: color .2s ease, background .2s ease;
   }
-  .tabbar button::before{ content:"● "; opacity:0; }
-  .tabbar button.active{
-    color: var(--flutter-deep);
-    border-bottom: 2px solid var(--flutter-blue);
-    background: rgba(1,117,194,0.06);
-  }
-  .tabbar button.active::before{ opacity:1; color: var(--flutter-blue); }
+  .nav a:hover{ color: var(--text); }
+  .nav a.active{ background: rgba(255,255,255,0.1); color: var(--text); }
 
-  section{ padding: 4.5rem 6vw 3rem; max-width: 980px; margin: 0 auto; }
-  .code-line{ color: var(--muted); font-size: 13px; }
-  .kw{ color: var(--tok-keyword); }
-  .ty{ color: var(--tok-type); }
-  .str{ color: var(--tok-string); }
-  .brace{ color: var(--muted); opacity:.7; }
+  section{ padding: 7rem 7vw 4rem; max-width: 1100px; margin: 0 auto; }
+  .eyebrow{
+    font-size: 11px; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--accent); margin: 0 0 14px;
+  }
 
   /* HERO */
-  .hero{ padding-top: 5rem; }
-  .hero .code-block{
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 1.6rem 1.8rem;
-    box-shadow: 0 1px 0 rgba(22,33,58,0.03);
+  .hero{
+    min-height: 100vh;
+    display:flex; flex-direction:column; justify-content:center; align-items:center;
+    text-align:center;
+    padding-top: 6rem;
+    background: radial-gradient(ellipse at 50% 0%, var(--bg-2) 0%, var(--bg) 70%);
   }
   .hero h1{
-    font-family:'Space Grotesk', sans-serif;
-    font-weight: 700;
-    font-size: clamp(2.1rem, 5.5vw, 3.4rem);
-    line-height: 1.08;
-    margin: 0.6rem 0 0.7rem;
+    font-family:'Cormorant Garamond', Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(2.6rem, 7vw, 5rem);
+    line-height: 1.05;
+    margin: 0 0 18px;
   }
-  .hero h1 .cursor{
-    display:inline-block; width:3px; height: 0.85em;
-    background: var(--flutter-blue);
-    margin-left: 4px;
-    animation: blink 1s step-end infinite;
-    vertical-align: -0.1em;
-  }
-  @keyframes blink{ 50%{ opacity:0; } }
-  .hero .role{
-    font-size: 1.05rem;
+  .hero h1 em{ color: var(--accent); font-style: italic; }
+  .hero .lede{
+    font-family:'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: clamp(1.2rem, 2.4vw, 1.6rem);
     color: var(--muted);
-    margin: 0 0 0.4rem;
+    margin: 0;
   }
-  .hero .role .str{ font-weight:500; }
-  .wave{ font-size: 1.4rem; }
-
-  /* section head shared */
-  .shead{
-    display:flex; align-items:baseline; gap: 0.7rem;
-    margin-bottom: 1.6rem;
-  }
-  .shead h2{
-    font-family:'Space Grotesk', sans-serif;
-    font-size: clamp(1.4rem, 2.6vw, 1.9rem);
-    margin:0;
-  }
-  .shead .mono{ font-size:12px; color: var(--muted); }
-
-  /* tree connector */
-  .tree-wrap{ position: relative; padding-left: 1.4rem; }
-  .tree-wrap::before{
-    content:"";
-    position:absolute; left:0; top: 6px; bottom: 6px; width:1px;
-    background: var(--line);
+  .scroll-cue{
+    margin-top: 3rem; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted);
   }
 
-  /* ABOUT props */
-  .props{ list-style:none; margin:0; padding:0; }
-  .props li{
-    position: relative;
-    display:flex; gap: 0.6rem;
-    padding: 0.55rem 0;
-    font-size: 0.98rem;
-    color: var(--ink);
+  /* SECTION HEADS */
+  .head h2{
+    font-family:'Cormorant Garamond', Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    margin: 0 0 1.5rem;
+    line-height: 1.1;
   }
-  .props li::before{
-    content:"";
-    position:absolute; left:-1.4rem; top: 1.15rem;
-    width: 1rem; height:1px; background: var(--line);
-  }
-  .props li .key{ color: var(--tok-keyword); font-family:'JetBrains Mono',monospace; font-size:0.85rem; min-width: 110px; }
 
-  /* SKILLS as Chip widgets */
-  .chips{ display:flex; flex-wrap:wrap; gap: 0.6rem; }
-  .chip{
-    font-family:'JetBrains Mono', monospace;
-    font-size: 12.5px;
-    padding: 0.5rem 0.9rem;
-    border-radius: 999px;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    color: var(--ink);
-    display:flex; align-items:center; gap:6px;
-  }
-  .chip .dot{ width:7px; height:7px; border-radius:50%; }
-
-  /* PROJECTS as Card widgets */
-  .cards{ display:grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 1.1rem; }
+  /* ABOUT */
+  .about-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
   .card{
-    background: var(--panel);
+    background: var(--card);
     border: 1px solid var(--line);
     border-radius: var(--radius);
     padding: 1.5rem;
-    transition: transform .25s ease, box-shadow .25s ease;
   }
-  .card:hover{ transform: translateY(-4px); box-shadow: 0 14px 28px rgba(22,33,58,0.09); }
-  .card .icon{ font-size: 1.8rem; margin-bottom: 0.8rem; display:block; }
-  .card h3{ font-family:'Space Grotesk',sans-serif; font-size:1.1rem; margin: 0 0 0.4rem; }
-  .card p{ font-size: 0.9rem; color: var(--muted); margin: 0 0 0.9rem; line-height:1.5; }
-  .card .tag{
-    font-family:'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--flutter-deep);
-    background: rgba(1,117,194,0.08);
-    padding: 3px 9px;
-    border-radius: 999px;
-    display:inline-block;
+  .card h3{ font-size: 13px; letter-spacing:.12em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; font-weight:500; }
+  .card p{ margin: 0; color: var(--muted); font-size: 15px; }
+
+  /* SKILLS */
+  .chips{ display:flex; flex-wrap:wrap; gap: 10px; }
+  .chip{
+    font-size: 13px; padding: 8px 16px; border-radius: 999px;
+    background: var(--card); border: 1px solid var(--line);
   }
 
-  /* CONTACT */
-  #contact .code-block{
-    background: var(--panel);
+  /* PROJECTS */
+  .projects{ display:grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 1.1rem; }
+  .project{
+    background: var(--card);
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    padding: 1.8rem;
+    padding: 1.6rem;
+    transition: transform .25s ease, border-color .25s ease;
   }
-  .call-btn{
-    display:inline-flex; align-items:center; gap:0.6rem;
-    background: var(--flutter-blue);
-    color:#fff;
-    text-decoration:none;
-    font-family:'Space Grotesk',sans-serif;
-    font-weight:500;
-    font-size: 1rem;
-    padding: 0.85rem 1.5rem;
-    border-radius: 999px;
-    margin-top: 1rem;
-    transition: background .2s ease, transform .2s ease;
+  .project:hover{ transform: translateY(-4px); border-color: rgba(232,164,107,0.5); }
+  .project .tag{
+    font-size: 10px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--accent); margin: 0 0 10px; display:block;
   }
-  .call-btn:hover{ background: var(--flutter-deep); transform: translateY(-2px); }
-  .contact-buttons{ display:flex; flex-wrap:wrap; gap: 0.8rem; }
-  .call-btn.secondary{
-    background: var(--panel);
-    color: var(--ink);
-    border: 1px solid var(--line);
+  .project h3{ font-family:'Cormorant Garamond', Georgia, serif; font-weight:500; font-size: 1.6rem; margin: 0 0 8px; line-height:1.15; }
+  .project p{ margin: 0; color: var(--muted); font-size: 14px; }
+
+  /* CONTACT */
+  .contact-list{ list-style:none; margin: 0 0 1.5rem; padding:0; color: var(--muted); font-size: 15px; }
+  .contact-list li{ padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .contact-list li:last-child{ border-bottom: none; }
+  .contact-list span{ color: var(--text); margin-right: 8px; }
+  .buttons{ display:flex; flex-wrap:wrap; gap: 10px; }
+  .btn{
+    font-size: 13px; text-decoration:none; padding: 10px 20px; border-radius: 999px;
+    border: 1px solid var(--line); color: var(--text); background: var(--card);
+    transition: background .2s ease, border-color .2s ease;
   }
-  .call-btn.secondary:hover{ background: var(--bg); transform: translateY(-2px); }
+  .btn:hover{ background: rgba(255,255,255,0.1); }
+  .btn.primary{ background: var(--accent); border-color: var(--accent); color: #0d1424; font-weight: 500; }
+  .btn.primary:hover{ background: #f0b583; }
 
   footer{
-    text-align:center;
-    padding: 2rem 6vw 3rem;
-    font-size: 11.5px;
-    color: var(--muted);
-    font-family:'JetBrains Mono', monospace;
+    text-align:center; padding: 2.5rem 7vw 3rem;
+    font-size: 12px; color: var(--muted); letter-spacing: .08em;
+    border-top: 1px solid var(--line);
   }
 
-  a:focus-visible, button:focus-visible{
-    outline: 2px solid var(--flutter-blue);
-    outline-offset: 3px;
-  }
-
-  .reveal{ opacity:0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal{ opacity:0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
   .reveal.in{ opacity:1; transform:none; }
 
-  @media (prefers-reduced-motion: reduce){
-    .hero h1 .cursor{ animation:none; }
-    .reveal{ opacity:1; transform:none; transition:none; }
-    .card:hover{ transform:none; }
+  @media (max-width: 720px){
+    section{ padding: 5.5rem 6vw 3rem; }
+    .about-grid{ grid-template-columns: 1fr; }
+    .nav a{ padding: 7px 10px; font-size: 10px; }
   }
-
-  @media (max-width: 600px){
-    section{ padding: 3rem 6vw 2rem; }
-    .props li .key{ min-width: 90px; font-size: 0.78rem; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .reveal{ opacity:1; transform:none; transition:none; }
+    .project:hover{ transform:none; }
   }
 </style>
 </head>
 <body>
 
-<nav class="tabbar" id="tabbar">
-  <button data-target="hero" class="active">Home</button>
-  <button data-target="about">About</button>
-  <button data-target="skills">Skills</button>
-  <button data-target="projects">Projects</button>
-  <button data-target="contact">Contact</button>
+<nav class="nav" id="nav" aria-label="Sections">
+  <a href="#hero" class="active">Home</a>
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#projects">Projects</a>
+  <a href="#contact">Contact</a>
 </nav>
 
-<section class="hero" id="hero">
-  <div class="code-block">
-    <h1>Navuluri Sasank Reddy<span class="cursor"></span></h1>
-    <p class="role">👋 Flutter Developer &amp; AI/ML Student</p>
-    <p class="role" style="margin-bottom:0;">B.Tech AI &amp; ML @ RK University — building mobile apps &amp; exploring artificial intelligence.</p>
-  </div>
-</section>
+<header class="hero" id="hero">
+  <p class="eyebrow">Flutter developer · AI &amp; ML student</p>
+  <h1>Navuluri <em>Sasank</em> Reddy</h1>
+  <p class="lede">Building mobile apps and exploring artificial intelligence, one project at a time.</p>
+  <p class="scroll-cue">Scroll</p>
+</header>
 
 <section id="about">
-  <div class="shead"><h2>About Me</h2></div>
-  <div class="tree-wrap">
-    <ul class="props">
-      <li><span class="key">education:</span> <span>B.Tech AI &amp; ML Student, RK University 🎓</span></li>
-      <li><span class="key">role:</span> <span>Flutter Developer 📱</span></li>
-      <li><span class="key">focus:</span> <span>Learning Artificial Intelligence &amp; Machine Learning 🤖</span></li>
-      <li><span class="key">passion:</span> <span>Mobile App Development 💻</span></li>
-      <li><span class="key">learning:</span> <span>Flutter &amp; Python 🌱</span></li>
-    </ul>
+  <div class="head"><p class="eyebrow">01 — About</p><h2>Who I am</h2></div>
+  <div class="about-grid">
+    <div class="card reveal">
+      <h3>Education</h3>
+      <p>B.Tech in Artificial Intelligence &amp; Machine Learning, RK University.</p>
+    </div>
+    <div class="card reveal">
+      <h3>Focus</h3>
+      <p>Mobile app development with Flutter, plus learning AI and machine learning.</p>
+    </div>
   </div>
 </section>
 
 <section id="skills">
-  <div class="shead"><h2>Skills</h2></div>
+  <div class="head"><p class="eyebrow">02 — Skills</p><h2>What I work with</h2></div>
   <div class="chips">
-    <span class="chip"><span class="dot" style="background:#3776AB;"></span>Python</span>
-    <span class="chip"><span class="dot" style="background:#0175C2;"></span>Dart</span>
-    <span class="chip"><span class="dot" style="background:#02569B;"></span>Flutter</span>
-    <span class="chip"><span class="dot" style="background:#e2691a;"></span>HTML</span>
-    <span class="chip"><span class="dot" style="background:#264de4;"></span>CSS</span>
-    <span class="chip"><span class="dot" style="background:#777bb4;"></span>PHP</span>
-    <span class="chip"><span class="dot" style="background:#00758f;"></span>MySQL</span>
-    <span class="chip"><span class="dot" style="background:#9c27b0;"></span>Git &amp; GitHub</span>
+    <span class="chip">Python</span>
+    <span class="chip">Dart</span>
+    <span class="chip">Flutter</span>
+    <span class="chip">PHP</span>
+    <span class="chip">MySQL</span>
+    <span class="chip">Git &amp; GitHub</span>
+    <span class="chip">HTML</span>
+    <span class="chip">CSS</span>
   </div>
 </section>
 
 <section id="projects">
-  <div class="shead"><h2>Projects</h2></div>
-  <p style="color:var(--muted); font-size:0.95rem;">Coming soon — projects will be added here shortly.</p>
+  <div class="head"><p class="eyebrow">03 — Projects</p><h2>Selected work</h2></div>
+  <div class="projects">
+    <article class="project reveal">
+      <span class="tag">AI · RAG</span>
+      <h3>DocChat</h3>
+      <p>A chatbot that answers questions from your documents.</p>
+    </article>
+    <article class="project reveal">
+      <span class="tag">Voice · Offline</span>
+      <h3>Voice Agent</h3>
+      <p>A multilingual voice assistant built with Whisper and Ollama that runs offline.</p>
+    </article>
+    <article class="project reveal">
+      <span class="tag">Mobile · Flutter</span>
+      <h3>Hardware Hub</h3>
+      <p>An inventory and orders app with admin and customer roles.</p>
+    </article>
+    <article class="project reveal">
+      <span class="tag">Web · Flask</span>
+      <h3>Andhra Cloud Kitchen</h3>
+      <p>A food-ordering website prototype built with Flask and HTML.</p>
+    </article>
+    <article class="project reveal">
+      <span class="tag">Python · NLTK</span>
+      <h3>NLTK Chatbots</h3>
+      <p>Chatbots built with the Natural Language Toolkit.</p>
+    </article>
+  </div>
 </section>
 
 <section id="contact">
-  <div class="shead"><h2>Contact</h2></div>
-  <div class="code-block">
-    <p class="role" style="margin-bottom:0.2rem;">Phone: 9032913539</p>
-    <p class="role" style="margin-bottom:0.2rem;">Email: sasank673@gmail.com</p>
-    <p class="role" style="margin-bottom:0.4rem;">GitHub: github.com/sasank93</p>
-    <div class="contact-buttons">
-      <a class="call-btn" href="tel:9032913539">📞 Call</a>
-      <a class="call-btn secondary" href="mailto:sasank673@gmail.com">✉️ Email</a>
-      <a class="call-btn secondary" href="https://github.com/sasank93" target="_blank" rel="noopener noreferrer">🐙 GitHub</a>
-    </div>
+  <div class="head"><p class="eyebrow">04 — Contact</p><h2>Let's talk</h2></div>
+  <ul class="contact-list">
+    <li><span>Phone</span>9032913539</li>
+    <li><span>Email</span>sasank673@gmail.com</li>
+    <li><span>GitHub</span>github.com/sasank93</li>
+  </ul>
+  <div class="buttons">
+    <a class="btn primary" href="tel:9032913539">Call</a>
+    <a class="btn" href="mailto:sasank673@gmail.com">Email</a>
+    <a class="btn" href="https://github.com/sasank93" target="_blank" rel="noopener noreferrer">GitHub</a>
   </div>
 </section>
 
 <footer>© 2026 Navuluri Sasank Reddy</footer>
 
 <script>
-  const tabs = document.querySelectorAll('#tabbar button');
-  const sections = ['hero','about','skills','projects','contact'].map(id=>document.getElementById(id));
+  const links = document.querySelectorAll('#nav a');
+  const sections = [...links].map(a => document.querySelector(a.getAttribute('href')));
 
-  tabs.forEach(t=>{
-    t.addEventListener('click', ()=>{
-      document.getElementById(t.dataset.target).scrollIntoView({behavior:'smooth'});
-    });
-  });
-
-  const navObs = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{
-      if(e.isIntersecting){
-        tabs.forEach(t=> t.classList.toggle('active', t.dataset.target === e.target.id));
+  const navObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
       }
     });
-  }, {threshold: 0.4});
-  sections.forEach(s=> s && navObs.observe(s));
+  }, { threshold: 0.45 });
+  sections.forEach(s => s && navObs.observe(s));
 
-  const reveal = document.querySelectorAll('.card, .props li');
-  const revealObs = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{
-      if(e.isIntersecting){ e.target.classList.add('in'); revealObs.unobserve(e.target); }
+  const revealObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); revealObs.unobserve(e.target); }
     });
-  }, {threshold:0.15});
-  reveal.forEach(el=>{ el.classList.add('reveal'); revealObs.observe(el); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
 </script>
-
 </body>
 </html>
